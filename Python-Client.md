@@ -46,49 +46,28 @@ r.download_dir(tree, "./other_dir")
 
 # Remote
 
-To connect to a remote cluster prefix *read* commands with `"REMOTE", cluster(), num_peers()`
+To connect to a remote cluster prefix *read* commands with `remote`, you can optionally specify `num` for the number of peers to use and/or `cache` of whether or not to write to and use your local data.
 
-If you do not want to cache the data on your local machine or use your local database to read the data, replace "REMOTE" with "REMOTENOLOCAL".
-
-```elixir
-"REMOTE", cluster(), num_peers(), "GETMULTI", tree(), bert(), [bert(), ...] -> [bert(), ...]
-"REMOTE", cluster(), num_peers(), "SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
-"REMOTENOLOCAL", cluster(), num_peers(), "SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
+```python
+client.remote_get_multi(cluster, tree, ["hello"])
+client.remote_sql_read(cluster, tree, ["CREATE TABLE MyCrissCrossTable (id INTEGER);"])
 ```
-
-Available commands for remote:
-
-```elixir
-"GETMULTIBIN"
-"GETMULTI"
-"FETCH"
-"FETCHBIN"
-"HASKEY"
-"HASKEYBIN"
-"SQL"
-"SQLJSON"
-"ITERSTART"
-"PERSIST"
-"COMPACT"
-"BYTESWRITTEN"
-```
+See the [Redis Docs](https://github.com/SoCal-Software-Labs/CrissCross/wiki/Redis-API#remote) for more information about what commands are allowed.
   
  # Using Variables
  
- ```elixir
-"VARSET", bin(), tree() -> "OK"
+ ```python
+client.var_set("myvar", tree)
 ```
-  ```elixir
-"VARGET", bin() -> tree()
+  ```python
+client.var_get("myvar")
 ```
  
-`VARWITH` will replace the `tree()` of the command with the what you set as var. To use it, prefix with `VARWITH bin()` and ommit the tree() from the rest of the command.
+Use the prefix `var_with` on commands to have the var be replaced with the tree in the command.
 
- ```elixir
-"VARWITH", bin(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
-"VARWITH", bin(), "PUTMULTI", bert(), bert(), [bert(), bert(), ...] -> tree()
-
-client.var_with_remote_get_multi("myvar", cluster, "hello")
+ ```python
+client.var_with_get_multi("myvar", ["hello"])
+client.var_with_put_multi("myvar", ["hello", 123)])
 ```
 
 ## Combining `VARWITH` and `REMOTE`
@@ -96,7 +75,7 @@ client.var_with_remote_get_multi("myvar", cluster, "hello")
 Prefix your command with `var_with_remote`
 
  ```python
-client.var_with_remote_get_multi("myvar", cluster, "hello")
+client.var_with_remote_get_multi("myvar", cluster, ["hello"])
 ```
 
 
