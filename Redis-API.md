@@ -155,3 +155,24 @@ Available commands for remote:
 "BYTESWRITTEN"
 ```
   
+ # Using Variables
+ 
+ ```elixir
+"VARSET", bin(), tree() -> "OK"
+```
+  ```elixir
+"VARGET", bin() -> tree()
+```
+ 
+`VARWITH` will replace the `tree()` of the command with the what you set as var. To use it, prefix with `VARWITH bin()` and ommit the tree() from the rest of the command.
+
+ ```elixir
+"VARWITH", bin(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
+"VARWITH", bin(), "PUTMULTI", bert(), bert(), [bert(), bert(), ...] -> tree()
+```
+
+## Combinging VARWITH and remote, put the `VARWITH` command before `REMOTE`
+
+ ```elixir
+"VARWITH", bin(), "REMOTE", cluster(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
+```
