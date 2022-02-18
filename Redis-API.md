@@ -5,10 +5,11 @@
 * name() - 34 Byte Multihash of pointer name
 * binary() - raw binary string
 * bert() - Binary ERlang Term encoded binary
-* ttl() - integer >= -1 in milliseconds of how long keep the new data. -1 is infinity
+* ttl() - integer as string >= -1 in milliseconds of how long keep the new data. -1 is infinity
 * cypher() - 32 byte AES256-GCM cypher
 * public_key() - Schnorr Public Key bytes
 * private_key() - Schnorr Private Key bytes
+* num_peers() - Integer as string
 
 # Commands
 
@@ -129,13 +130,14 @@ Each command represents a Redis command array. Elements after `->` are the retur
 
 # Remote
 
-To connect to a remote cluster prefix *read* commands with `"CLUSTER", cluster(), num_peers()`
+To connect to a remote cluster prefix *read* commands with `"REMOTE", cluster(), num_peers()`
 
-For example:
+If you do not want to cache the data on your local machine or use your local database to read the data, replace "REMOTE" with "REMOTENOLOCAL".
 
 ```elixir
-"CLUSTER", cluster(), num_peers(), "GETMULTI", tree(), bert(), [bert(), ...] -> [bert(), ...]
-"CLUSTER", cluster(), num_peers(), "SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
+"REMOTE", cluster(), num_peers(), "GETMULTI", tree(), bert(), [bert(), ...] -> [bert(), ...]
+"REMOTE", cluster(), num_peers(), "SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
+"REMOTENOLOCAL", cluster(), num_peers(), "SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
 ```
 
 Available commands for remote:
@@ -176,5 +178,5 @@ Available commands for remote:
 Put the `VARWITH` command before `REMOTE`
 
  ```elixir
-"VARWITH", bin(), "REMOTE", cluster(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
+"VARWITH", bin(), "REMOTE", cluster(), num_peers(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
 ```
