@@ -47,7 +47,7 @@ r.download_dir(tree, "./other_dir")
 
 # Sql
 
-Execute SQL write statements with sql to get a new hash back and SQL read statements with sql_read to not modify the tree.
+Execute SQL write statements with `sql` to get a new hash back and SQL read statements with `sql_read` to not modify the tree.
 
 ```python
 >> client = CrissCross()
