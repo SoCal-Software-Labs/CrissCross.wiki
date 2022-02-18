@@ -7,7 +7,7 @@ curl https://raw.githubusercontent.com/SoCal-Software-Labs/CrissCross/main/launc
 chmod +x ./launch_criss_cross.sh
 ```
 
-And finally execute the command to launch the database and server to connect to the overlay. By default KeyDB will store data in `./data` and CrissCross will look for cluster configurations in `./clusters` of the directory you launch the script in.
+And finally execute the command to launch the database and server to connect to the overlay. By default CrissCross will store data in `./data` and will look for cluster configurations in `./clusters` of the directory you launch the script in.
 
 ```bash
 ./launch_criss_cross.sh
