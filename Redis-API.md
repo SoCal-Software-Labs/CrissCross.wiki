@@ -12,7 +12,7 @@
 
 # Commands
 
-Each command represents a Redis command array. Elements after `->` are the return type
+Each command represents a Redis command array. Elements after `->` are the return type. For an example of how to use, see the Elixir client tutorial: https://github.com/SoCal-Software-Labs/CrissCross/wiki/Redis-Example-(Elixir-Client)
 
 ## Insert Data
 
