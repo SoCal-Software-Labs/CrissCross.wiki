@@ -24,7 +24,7 @@ pip install crisscross-py
 ``````
 
 ```python 
->> new_location = client.put_multi(location, [("cool", 12345)])
+>> new_location = client.put_multi(location, [("cool", 12345)], ttl=1000 * 60 * 60 * 60 * 24 * 30)
 >> client.get(new_location, "cool")
 12345
 ``````
@@ -42,6 +42,61 @@ with open("mypath.txt", "wb") as f:
 
 tree = r.upload_dir("", "./my/dir")
 r.download_dir(tree, "./other_dir")
+```
+
+# Remote
+
+To connect to a remote cluster prefix *read* commands with `"REMOTE", cluster(), num_peers()`
+
+If you do not want to cache the data on your local machine or use your local database to read the data, replace "REMOTE" with "REMOTENOLOCAL".
+
+```elixir
+"REMOTE", cluster(), num_peers(), "GETMULTI", tree(), bert(), [bert(), ...] -> [bert(), ...]
+"REMOTE", cluster(), num_peers(), "SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
+"REMOTENOLOCAL", cluster(), num_peers(), "SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
+```
+
+Available commands for remote:
+
+```elixir
+"GETMULTIBIN"
+"GETMULTI"
+"FETCH"
+"FETCHBIN"
+"HASKEY"
+"HASKEYBIN"
+"SQL"
+"SQLJSON"
+"ITERSTART"
+"PERSIST"
+"COMPACT"
+"BYTESWRITTEN"
+```
+  
+ # Using Variables
+ 
+ ```elixir
+"VARSET", bin(), tree() -> "OK"
+```
+  ```elixir
+"VARGET", bin() -> tree()
+```
+ 
+`VARWITH` will replace the `tree()` of the command with the what you set as var. To use it, prefix with `VARWITH bin()` and ommit the tree() from the rest of the command.
+
+ ```elixir
+"VARWITH", bin(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
+"VARWITH", bin(), "PUTMULTI", bert(), bert(), [bert(), bert(), ...] -> tree()
+
+client.var_with_remote_get_multi("myvar", cluster, "hello")
+```
+
+## Combining `VARWITH` and `REMOTE`
+
+Prefix your command with `var_with_remote`
+
+ ```python
+client.var_with_remote_get_multi("myvar", cluster, "hello")
 ```
 
 
