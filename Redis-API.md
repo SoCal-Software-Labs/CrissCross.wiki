@@ -5,11 +5,12 @@
 * name() - 34 Byte Multihash of pointer name
 * binary() - raw binary string
 * bert() - Binary ERlang Term encoded binary
-* ttl() - integer as string >= -1 in milliseconds of how long keep the new data. -1 is infinity
+* ttl() - integer as decimal string >= -1 in milliseconds. -1 is infinity
 * cypher() - 32 byte AES256-GCM cypher
 * public_key() - Schnorr Public Key bytes
 * private_key() - Schnorr Private Key bytes
-* num_peers() - Integer as string
+* num_peers() - Integer as decimal string
+* boolean() - 1 or 0 indicating true or false
 
 # Commands
 
