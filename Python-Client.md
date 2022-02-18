@@ -29,6 +29,22 @@ pip install crisscross-py
 12345
 ``````
 
+# Files
+
+Upload and download python file objects (Or BytesIO, etc)
+
+```python
+with open("somefile.txt", "b") as f:
+    tree = r.upload(f)
+
+with open("mypath.txt", "wb") as f:
+    r.download(tree, f)
+
+tree = r.upload_dir("", "./my/dir")
+r.download_dir(tree, "./other_dir")
+```
+
+
 # Sql
 
 Execute SQL write statements with sql to get a new hash back and SQL read statements with sql_read to not modify the tree.
