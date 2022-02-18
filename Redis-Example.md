@@ -21,7 +21,7 @@ ttl = to_string(1000 * 60 * 60 * 60 * 24) ## 24 Hours
 ## The BIN suffix commands dont need converting to BERT format
 {:ok, location} = Redix.command(conn, ["SETMULTIBIN", "", ttl, "hello", "world"])
 {:ok, location2} = Redix.command(conn, ["SETMULTIBIN", location, ttl, "hello2", "world2"])
-{:ok, results} = Redix.command(conn, ["GETMULTIBIN", location, "hello", "hello2"])
+{:ok, results} = Redix.command(conn, ["GETMULTIBIN", location2, "hello", "hello2"])
 ```
 
 ## Storing Elixir Terms
