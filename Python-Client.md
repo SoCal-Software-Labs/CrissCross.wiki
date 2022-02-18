@@ -7,6 +7,11 @@ For a full list of commands available see https://github.com/SoCal-Software-Labs
 It is important to always use the raw binary forms of clusters, trees and other values, not their Base58 representation.
 
 # Basic Usage
+
+```bash
+pip install crisscross-py
+```
+
 ```python
 >>> client = CrissCross(host=host, port=port, username=username, password=password)
 ```
