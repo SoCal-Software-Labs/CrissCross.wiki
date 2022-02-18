@@ -1,4 +1,15 @@
+# Details
+
+The python client is a very thin wrapper around the Redis client. It uses [elixir_py](https://github.com/hansonkd/elixir_py) to encode between Python and BERT format automatically.
+
+For a full list of commands available see https://github.com/SoCal-Software-Labs/CrissCross/wiki/Redis-API
+
+It is important to always use the raw binary forms of clusters, trees and other values, not their Base58 representation.
+
 # Basic Usage
+```python
+>>> client = CrissCross(host=host, port=port, username=username, password=password)
+```
 
 ```python
 >>> client = CrissCross()
