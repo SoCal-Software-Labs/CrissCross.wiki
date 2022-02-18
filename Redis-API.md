@@ -17,6 +17,8 @@ Each command represents a Redis command array. Elements after `->` are the retur
 
 ## Insert Data
 
+`PUTMULTI*` expects a flattened list of key value pairs.
+
 ```elixir
 "PUTMULTIBIN", tree(), binary(), binary(), [binary(), binary(), ...] -> tree()
 ```
