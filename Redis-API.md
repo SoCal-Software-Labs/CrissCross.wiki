@@ -1,14 +1,129 @@
+# Types
+
+* tree() - 34 Byte Multihash identifier of a tree
+* cluster() - 34 Byte Multihash cluster name
+* name() - 34 Byte Multihash of pointer name
+* binary() - raw binary string
+* bert() - Binary ERlang Term encoded binary
+* ttl() - integer >= -1 in milliseconds of how long keep the new data. -1 is infinity
+* cypher() - 32 byte AES256-GCM cypher
+* public_key() - Schnorr Public Key bytes
+* private_key() - Schnorr Private Key bytes
+
+# Commands
+
+Each command represents a Redis command array. Elements after `->` are the return type
+
+## Insert Data
+
 ```elixir
-"GETMULTIBIN", tree(), loc(), [loc(), ...]
+"PUTMULTIBIN", tree(), binary(), binary(), [binary(), binary(), ...] -> tree()
 ```
 
 ```elixir
-"GETMULTIBIN", tree(), loc(), [loc(), ...]
+"PUTMULTI", tree(), bert(), bert(), [bert(), bert(), ...] -> tree()
 ```
+
+## Delete Data
+
 ```elixir
-"BYTESWRITTEN", tree(), loc()]
+"DELMULTIBIN", tree(), binary(), [binary(), ...] -> tree()
 ```
 
 ```elixir
-"COMPACT", tree(), ttl()]
+"DELMULTI", tree(), bert(), [bert(), ...] -> tree()
 ```
+
+## Retrieve Data
+
+```elixir
+"GETMULTIBIN", tree(), binary(), [binary(), ...] -> [binary(), ...]
+```
+
+```elixir
+"GETMULTI", tree(), bert(), [bert(), ...] -> [bert(), ...]
+```
+
+```elixir
+"FETCH", tree(), bert() -> (bert() | nil)
+```
+
+```elixir
+"FETCH", tree(), binary() -> (binary() | nil)
+```
+
+```elixir
+"HASKEY", tree(), bert() -> boolean
+```
+
+```elixir
+"HASKEYBIN", tree(), binary() -> boolean
+```
+
+## Run SQL
+
+```elixir
+"SQL", tree(), binary(), [binary(), ...] -> tree(), bert(), [bert() ...]
+```
+
+```elixir
+"SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
+```
+
+## Announce trees to cluster
+
+```elixir
+"ANNOUNCE", cluster(), tree(), ttl() -> "OK"
+```
+
+```elixir
+"HASANNOUNCED", cluster(),  tree(), ttl() -> bolean()
+```
+
+## Use pointers
+
+```elixir
+"POINTERLOOKUP", cluster(),  name(), generation() -> (nil | tree())
+```
+
+```elixir
+"POINTERSET", cluster(),  private_key(), tree(), ttl() -> name()
+```
+
+## Push data to cluster
+
+```elixir
+"PUSH", cluster(),  private_key(), tree(), ttl() -> "OK"
+```
+
+## Generate keys to use for pointer
+
+
+```elixir
+"KEYPAIR" -> name(), public_key(), private_key()
+```
+
+## Generate new cluster
+
+```elixir
+"CLUSTER" -> cluster(), cypher(), public_key(), private_key()
+```
+
+## Total bytes written to disk by tree
+
+```elixir
+"BYTESWRITTEN", tree() -> integer()
+```
+
+## Run compaction on a tree
+
+```elixir
+"COMPACT", tree(), ttl() -> tree()
+```
+
+## Update the TTL of all data in a tree
+
+```elixir
+"PERSIST", tree(), ttl() -> "OK"
+```
+
