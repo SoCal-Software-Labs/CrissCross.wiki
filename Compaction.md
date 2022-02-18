@@ -1,4 +1,4 @@
-# Bytes Written
+# Understanding Bytes Written
 
 When broadcasting trees out to a cluster, before they download your tree, they check the tree size. Instead of iterating over the whole tree to get the size, CrissCross keeps track of how many bytes are written to disk as your tree is created. This includes the node metadata so it is larger than the inserted data size.
 
@@ -12,6 +12,8 @@ $ crisscross bytes_written 2UPmgiyB93RNrPHYMrX3Hba18fuNYW6aCNC9dyd3pk9qXhB
 ```
 
 However when data is deleted, bytes_written does not go down, its monotonic. As you insert new nodes, the old leaves and headers expire and are set to be deleted as configured in their TTL and will be deleted on disk. However the `bytes_written` will not change. `bytes_written` will always be larger than what is actually stored on disk. Therefore peers can reject storing your trees because when they check, your tree looks larger than it is.
+
+# Compact
 
 To fix this call the `compact` function to return a new tree. 
 
