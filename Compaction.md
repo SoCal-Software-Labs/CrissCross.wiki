@@ -28,8 +28,6 @@ $ crisscross delete 2UPcwQJXpYXSqeABKqc8ZkMhYdM8UVDKbNqCQXbxxB6LNfh "hello2"
 2UPiRyyJv4vdDqrEwBQitD53Fbwcuih7VDDhF2UxdzXvoBd
 $ crisscross bytes_written 2UPiRyyJv4vdDqrEwBQitD53Fbwcuih7VDDhF2UxdzXvoBd
 243
-$ crisscross bytes_written 2UPiRyyJv4vdDqrEwBQitD53Fbwcuih7VDDhF2UxdzXvoBd
-243
 $ crisscross compact 2UPiRyyJv4vdDqrEwBQitD53Fbwcuih7VDDhF2UxdzXvoBd
 NewHash: 2UPqQ7AhWj3TqVNfX835E5mbrJKHP5cTLfj2bWRi4EGfLto
 NewSize: 135 bytes
