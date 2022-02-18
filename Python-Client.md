@@ -1,0 +1,40 @@
+# Basic Usage
+
+```python
+>>> client = CrissCross()
+>>> location = client.put_multi("", [(("wow", 1.2), {1: (True, None)})])
+>>> client.get_multi(location, [("wow", 1.2)])
+{1: (True, None)}
+``````
+
+# Update data
+
+```python 
+>> new_location = client.put_multi(location, [("cool", 12345)])
+>> client.get(new_location, "cool")
+12345
+``````
+
+## Sql
+
+Execute SQL write statements with sql to get a new hash back and SQL read statements with sql_read to not modify the tree.
+
+```python
+>> client = CrissCross()
+>>> location, ret = client.sql("", "CREATE TABLE MyCrissCrossTable (id INTEGER);")
+>>> print(ret) # Get the result of the execution
+[(Atom(b'ok'), b'Create')]
+>>> location2, _ = client.sql(location, "INSERT INTO MyCrissCrossTable VALUES (100);")
+>>> location3, _ = client.sql(location2, "INSERT INTO MyCrissCrossTable VALUES (200);")
+# When reading from a table, use the read variant to avoid setting TTL on nodes
+>>> ret = client.sql_read(location3, "SELECT * FROM MyCrissCrossTable WHERE id > 100;")
+>>> print(ret[0][1])
+{b'Select': {b'labels': [b'id'], b'rows': [[{b'I64': 200}]]}}
+```
+Execute many statements at once:
+
+```python
+>>> location, sqlreturns = client.sql("", "CREATE TABLE MyCrissCrossTable (id INTEGER);", "INSERT INTO MyCrissCrossTable VALUES (100);", "INSERT INTO MyCrissCrossTable VALUES (200);", "SELECT * FROM MyCrissCrossTable WHERE id > 100;")
+>>> print(sqlreturns)
+[(Atom(b'ok'), b'Create'), (Atom(b'ok'), {b'Insert': 1}), (Atom(b'ok'), {b'Insert': 1}), (Atom(b'ok'), {b'Select': {b'labels': [b'id'], b'rows': [[{b'I64': 200}]]}})]
+```
