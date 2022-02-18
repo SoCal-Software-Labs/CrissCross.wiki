@@ -171,7 +171,9 @@ Available commands for remote:
 "VARWITH", bin(), "PUTMULTI", bert(), bert(), [bert(), bert(), ...] -> tree()
 ```
 
-## Combinging VARWITH and remote, put the `VARWITH` command before `REMOTE`
+## Combining `VARWITH` and `REMOTE`
+
+Put the `VARWITH` command before `REMOTE`
 
  ```elixir
 "VARWITH", bin(), "REMOTE", cluster(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
