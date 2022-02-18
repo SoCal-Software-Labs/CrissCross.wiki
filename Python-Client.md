@@ -23,8 +23,6 @@ pip install crisscross-py
 {1: (True, None)}
 ``````
 
-# Update data
-
 ```python 
 >> new_location = client.put_multi(location, [("cool", 12345)])
 >> client.get(new_location, "cool")
