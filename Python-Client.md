@@ -1,6 +1,6 @@
 # Details
 
-The python client is a very thin wrapper around the Redis client. It uses [elixir_py](https://github.com/hansonkd/elixir_py) to encode between Python and BERT format automatically.
+[CrissCrossPy](https://github.com/SoCal-Software-Labs/crisscross_py) is a very thin wrapper around the Redis client. It uses [elixir_py](https://github.com/hansonkd/elixir_py) to encode between Python and BERT format automatically.
 
 For a full list of commands available see https://github.com/SoCal-Software-Labs/CrissCross/wiki/Redis-API
 
