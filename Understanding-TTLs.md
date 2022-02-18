@@ -19,3 +19,5 @@ True
 $ crisscross persist "2UPe9oukYYpPvjGthmyazd1CtTQwddc1DNRxWykdxaXuE6M"
 True
 ```
+
+There is currently not a built in way to reset TTLs for a tree. You will need to start a new node with a new database and clone the tree into it.
