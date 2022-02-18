@@ -127,3 +127,31 @@ Each command represents a Redis command array. Elements after `->` are the retur
 "PERSIST", tree(), ttl() -> "OK"
 ```
 
+# Remote
+
+To connect to a remote cluster prefix *read* commands with `"CLUSTER", cluster(), num_peers()`
+
+For example:
+
+```elixir
+"CLUSTER", cluster(), num_peers(), "GETMULTI", tree(), bert(), [bert(), ...] -> [bert(), ...]
+"CLUSTER", cluster(), num_peers(), "SQLREAD", tree(), binary(), [binary(), ...] -> bert(), [bert() ...]
+```
+
+Available commands for remote:
+
+```elixir
+"GETMULTIBIN"
+"GETMULTI"
+"FETCH"
+"FETCHBIN"
+"HASKEY"
+"HASKEYBIN"
+"SQL"
+"SQLJSON"
+"ITERSTART"
+"PERSIST"
+"COMPACT"
+"BYTESWRITTEN"
+```
+  
