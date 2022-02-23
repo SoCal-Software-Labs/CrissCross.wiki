@@ -5,14 +5,15 @@
 * name() - 34 Byte Multihash of pointer name
 * binary() - raw binary string
 * bert() - Binary ERlang Term encoded binary
-* ttl() - integer as decimal string >= -1 in milliseconds. -1 is infinity
+* ttl() - integer as decimal ASCII string >= -1 in milliseconds. -1 is infinity
 * cypher() - 32 byte AES256-GCM cypher
 * public_key() - Schnorr Public Key bytes
 * private_key() - Schnorr Private Key bytes
 * num_peers() - Integer as decimal string
 * boolean() - 1 or 0 indicating true or false
 * str_bool() - "true" or "false" as a binary string
-
+* timeout() - Decimal ASCII string representing how long to wait for a job
+* method() - Binary representing a function in a service
 
 # Commands
 
@@ -149,9 +150,35 @@ That will put the connection into iterator mode. Call `ITERNEXT` repeatedly to g
 "ITERSTOP" -> "OK"
 ```
 
-# Iterating
+# Job / Task Queue
+Announce a job so others can send you tasks.
 
-You can start iterating a tree and lazy consume it:
+```elixir
+JOBANNOUNCE, cluster(), tree(), ttl() -> "OK"
+```
+
+Block until next job or timeout is reached
+```elixir
+JOBGET, tree(), timeout() -> method, bert_term(), ref()
+```
+
+Respond to a job
+```elixir
+JOBRESPOND, ref(), response(), private_key()
+```
+
+Put a job in the queue and block until it returns a list of responses. One element responses are errors, two element responses contain the response and the signature
+
+```elixir
+JOBDO, tree(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
+REMOTE cluster(), num_peers(), JOBDO, tree(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
+```
+
+Verify the response of a Job
+
+```elixir
+JOBVERIFY, tree(), method(), argument=bert_term(), response=bert_term(), signature(), public_key() -> boolean
+```
 
 ```elixir
 "ITERSTART", tree() -> "OK"
