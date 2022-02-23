@@ -2,7 +2,7 @@
 
 * tree() - 34 Byte Multihash identifier of a tree
 * cluster() - 34 Byte Multihash cluster name
-* name() - 34 Byte Multihash of pointer name
+* name() - 34 Byte Multihash of pointer or service name
 * binary() - raw binary string
 * bert() - Binary ERlang Term encoded binary
 * ttl() - integer as decimal ASCII string >= -1 in milliseconds. -1 is infinity
@@ -151,15 +151,16 @@ That will put the connection into iterator mode. Call `ITERNEXT` repeatedly to g
 "ITERSTOP" -> "OK"
 ```
 
+
 # Job / Task Queue
 Announce a job so others can send you tasks.
 ```elixir
-"JOBANNOUNCE", cluster(), tree(), ttl() -> "OK"
+"JOBANNOUNCE", cluster(), name(), ttl() -> "OK"
 ```
 
 Block until next job or timeout is reached
 ```elixir
-"JOBGET", tree(), timeout() -> method(), bert_term(), ref()
+"JOBGET", name(), timeout() -> method(), bert_term(), ref()
 ```
 
 Respond to a job
@@ -170,27 +171,16 @@ Respond to a job
 Put a job in the queue and block until it returns a list of responses. One element responses are errors, two element responses contain the response and the signature
 
 ```elixir
-"JOBDO", tree(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
-"REMOTE", cluster(), num_peers(), "JOBDO", tree(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
+"JOBDO", name(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
+"REMOTE", cluster(), num_peers(), "JOBDO", name(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
 ```
 
 Verify the response of a Job
 
 ```elixir
-"JOBVERIFY", tree(), method(), argument=bert_term(), response=bert_term(), signature(), public_key() -> boolean
+"JOBVERIFY", name(), method(), argument=bert_term(), response=bert_term(), signature(), public_key() -> boolean
 ```
 
-```elixir
-"ITERSTART", tree() -> "OK"
-"ITERSTART", tree(), min_key=bert_term(), max_key=bert_term(), inc_min=str_bool(), inc_max=str_bool(), reverse=str_bool()  -> "OK"
-```
-
-That will put the connection into iterator mode. Call `ITERNEXT` repeatedly to get the next key and value, until you get nil or you call `ITERSTOP` 
-
-```elixir
-"ITERNEXT" -> ([bert_term(), bert_term()] | nil)
-"ITERSTOP" -> "OK"
-```
 # Remote
 
 To connect to a remote cluster prefix *read* commands with `"REMOTE", cluster(), num_peers()`
