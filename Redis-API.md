@@ -14,6 +14,7 @@
 * str_bool() - "true" or "false" as a binary string
 * timeout() - Decimal ASCII string representing how long to wait for a job
 * method() - Binary representing a function in a service
+* ref() - A reference to correlate a response to a job
 
 # Commands
 
