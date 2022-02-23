@@ -149,6 +149,21 @@ That will put the connection into iterator mode. Call `ITERNEXT` repeatedly to g
 "ITERSTOP" -> "OK"
 ```
 
+# Iterating
+
+You can start iterating a tree and lazy consume it:
+
+```elixir
+"ITERSTART", tree() -> "OK"
+"ITERSTART", tree(), min_key=bert_term(), max_key=bert_term(), inc_min=str_bool(), inc_max=str_bool(), reverse=str_bool()  -> "OK"
+```
+
+That will put the connection into iterator mode. Call `ITERNEXT` repeatedly to get the next key and value, until you get nil or you call `ITERSTOP` 
+
+```elixir
+"ITERNEXT" -> ([bert_term(), bert_term()] | nil)
+"ITERSTOP" -> "OK"
+```
 # Remote
 
 To connect to a remote cluster prefix *read* commands with `"REMOTE", cluster(), num_peers()`
