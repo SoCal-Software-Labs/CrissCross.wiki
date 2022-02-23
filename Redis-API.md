@@ -152,32 +152,31 @@ That will put the connection into iterator mode. Call `ITERNEXT` repeatedly to g
 
 # Job / Task Queue
 Announce a job so others can send you tasks.
-
 ```elixir
-JOBANNOUNCE, cluster(), tree(), ttl() -> "OK"
+"JOBANNOUNCE", cluster(), tree(), ttl() -> "OK"
 ```
 
 Block until next job or timeout is reached
 ```elixir
-JOBGET, tree(), timeout() -> method, bert_term(), ref()
+"JOBGET", tree(), timeout() -> method(), bert_term(), ref()
 ```
 
 Respond to a job
 ```elixir
-JOBRESPOND, ref(), response(), private_key()
+"JOBRESPOND", ref(), response(), private_key()
 ```
 
 Put a job in the queue and block until it returns a list of responses. One element responses are errors, two element responses contain the response and the signature
 
 ```elixir
-JOBDO, tree(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
-REMOTE cluster(), num_peers(), JOBDO, tree(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
+"JOBDO", tree(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
+"REMOTE", cluster(), num_peers(), "JOBDO", tree(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
 ```
 
 Verify the response of a Job
 
 ```elixir
-JOBVERIFY, tree(), method(), argument=bert_term(), response=bert_term(), signature(), public_key() -> boolean
+"JOBVERIFY", tree(), method(), argument=bert_term(), response=bert_term(), signature(), public_key() -> boolean
 ```
 
 ```elixir
