@@ -10,7 +10,7 @@ CrissCross is a new way to share immutable structures. Build a tree, get a hash 
 * [Understanding TTLs](https://github.com/SoCal-Software-Labs/CrissCross/wiki/Understanding-TTLs)
 * [Compaction](https://github.com/SoCal-Software-Labs/CrissCross/wiki/Compaction)
 * [Using Redis](https://github.com/SoCal-Software-Labs/CrissCross/wiki/Redis-Example)
-
+* [Files and Directories] https://github.com/SoCal-Software-Labs/CrissCross/wiki/Files-and-Directories
 
 ## Related Packages
 
