@@ -18,3 +18,4 @@ CrissCross is a new way to share immutable structures. Build a tree, get a hash 
 * [SortedSetKV](https://github.com/SoCal-Software-Labs/SortedSetKV) High-Performance binding for the Sled Database
 * [ExSchnorr](https://github.com/hansonkd/ex_schnorr) Cryptographic Signatures
 * [CrissCrossPy](https://github.com/SoCal-Software-Labs/crisscross_py) Python client for CrissCross
+* [ExP2P](https://github.com/SoCal-Software-Labs/ExP2P) Elixir wrapper for qp2p
