@@ -90,3 +90,9 @@ Local variables, DNS and HTTP lookups work in python or Redis
 ```python
 client.ls(cx.read_var("^HELLO"))
 ````
+
+Try it with the echo command to test
+
+```python
+client.echo(cx.read_var("http://echo.jsontest.com/data/StV1DL6CwTryKyV"))
+```
