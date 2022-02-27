@@ -175,11 +175,61 @@ Put a job in the queue and block until it returns a list of responses. One eleme
 "REMOTE", cluster(), num_peers(), "JOBDO", name(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
 ```
 
+
+## Job subscriptions
+
+Subscribe to jobs sent to the name. Turns the connection into Redis PubSub connection. See your Redis client documention about how to use psubscribe.
+
+```elixir
+"SUBSCRIBE, name()
+```
+
+Unubscribe to responses from jobs sent on the stream
+```elixir
+"UNSUBSCRIBE, name()
+```
+
 Verify the response of a Job
 
 ```elixir
 "JOBVERIFY", name(), method(), argument=bert_term(), response=bert_term(), signature(), public_key() -> boolean
 ```
+
+# Streams
+
+Start a stream to a job name. 
+
+```elixir
+"STREAMSTART", name() -> ref()
+```
+
+Close a stream.
+
+```elixir
+"STREAMSTOP", ref() -> "OK"
+```
+
+Send a job to the stream. All jobs sent on this steram will arrive in order at-least-once (remember to deduplicate if needed). All jobs on the same stream share the same reference and a stream can handle one or more responses to a single job. CrissCross will wait for timeout milliseconds for a response. a timeout of 0 means the stream does not expect a response.
+
+A ref does not have any meaning outside of the instance it was generated on.
+
+```elixir
+"STREAMSEND", ref(), method=binary(), argument=bert_term(), timeout_str() -> "OK"
+```
+
+## Stream subscriptions
+
+Subscribe to responses from jobs sent on the stream. Turns the connection into Redis PubSub connection. See your Redis client documention about how to use psubscribe.
+
+```elixir
+"PSUBSCRIBE, name()
+```
+
+Unubscribe to responses from jobs sent on the stream
+```elixir
+"PUNSUBSCRIBE, name()
+```
+
 
 # Remote
 
