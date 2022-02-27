@@ -1,15 +1,15 @@
 Parts of commands can be substituted by lookups using the variable substitution syntax.
 
-# Local Variables (CLI and Redis)
+# Local Variables
 Command parts starting with `^` will be substituted by the associated variable set with `VARSET`
 
 
-# DNS Records (CLI and Redis)
+# DNS Records
 Command parts starting with "dns://" will use DNS `TXT` record lookups to find the variable. CrissCross will prepend "_crisscross." to the DNS name and expects the data in the format `data=<BASE58 DATA>`
 
 For example to set your DNS entry for `docs.mydomain.com` set the TXT record for `_crisscross.docs.mydomain.com` to `data=2UPkZmzFeeux8C5kVgVXRWMomgZfdHZ4yv2SqndCLrM4PNXf`
 
-# HTTP Lookups (CLI and Redis)
+# HTTP Lookups
 
 Command parts starting with "http://" or "https://" will load the associated url. It expects YAML or JSON as the body and the data should be under the "data" key.
 
@@ -57,3 +57,9 @@ $ crisscross ls ^HELLO
 ```bash
 $ crisscross ls *./my_file.yaml#location
 ```
+
+Local variables, DNS and HTTP lookups work in python or Redis
+
+```python
+client.ls("^HELLO")
+````
