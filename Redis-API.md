@@ -7,8 +7,8 @@
 * bert() - Binary ERlang Term encoded binary
 * ttl() - integer as decimal ASCII string >= -1 in milliseconds. -1 is infinity
 * cypher() - 32 byte AES256-GCM cypher
-* public_key() - Schnorr Public Key bytes
-* private_key() - Schnorr Private Key bytes
+* public_key() - Schnorr Public Key bytes or the name of a key in the KEYS_DIR
+* private_key() - Schnorr Private Key bytes or the name of a key in the KEYS_DIR
 * num_peers() - Integer as decimal string
 * boolean() - 1 or 0 indicating true or false
 * str_bool() - "true" or "false" as a binary string
@@ -175,6 +175,11 @@ Put a job in the queue and block until it returns a list of responses. One eleme
 "REMOTE", cluster(), num_peers(), "JOBDO", name(), timeout(), method(), bert_term(), [method(), bert_term(), ...] -> [[bert_term(), signature()] | [error()], ...]
 ```
 
+Verify the response of a Job
+
+```elixir
+"JOBVERIFY", name(), method(), argument=bert_term(), response=bert_term(), signature(), public_key() -> boolean
+```
 
 ## Job subscriptions
 
@@ -189,11 +194,7 @@ Unubscribe to responses from jobs sent on the stream
 "UNSUBSCRIBE, name()
 ```
 
-Verify the response of a Job
 
-```elixir
-"JOBVERIFY", name(), method(), argument=bert_term(), response=bert_term(), signature(), public_key() -> boolean
-```
 
 # Streams
 
