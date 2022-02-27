@@ -1,7 +1,7 @@
 Parts of commands can be substituted by lookups using the variable substitution syntax.
 
 # Local Variables
-Command parts starting with "^" will be substituted by the associated variable set with `VARSET`
+Command parts starting with `^` will be substituted by the associated variable set with `VARSET`
 
 
 # DNS Records
