@@ -15,6 +15,8 @@ Command parts starting with "http://" or "https://" will load the associated url
 
 For example to return the data `2UPkZmzFeeux8C5kVgVXRWMomgZfdHZ4yv2SqndCLrM4PNX` make an endpoint that returns:
 
+
+
 ```yaml
 data: 2UPkZmzFeeux8C5kVgVXRWMomgZfdHZ4yv2SqndCLrM4PNX
 ```
@@ -24,6 +26,10 @@ or
 ```json
 {"data": "2UPkZmzFeeux8C5kVgVXRWMomgZfdHZ4yv2SqndCLrM4PNX"}
 ```
+
+# Local files
+
+From the Python client you can reference local files by prefixing with `*`. It will load the YAML file and extract the data referenced in the hash anchor. for example `*./my_file/something.yaml#my_var` will load the file `./my_file/something.yaml`, parse the yaml, and extract the variable `my_var`
 
 ## Examples
 
@@ -46,4 +52,8 @@ $ crisscross ls https://example.crisscross.cx/something
 $ crisscross var_set HELLO 2UPkZmzFeeux8C5kVgVXRWMomgZfdHZ4yv2SqndCLrM4PNX
 $ crisscross ls ^HELLO
 ...
+```
+
+```bash
+$ crisscross ls *./my_file.yaml#location
 ```
