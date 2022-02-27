@@ -211,6 +211,8 @@ Available commands for remote:
 ```
   
  # Using Variables
+
+See [variable substitution](https://github.com/SoCal-Software-Labs/CrissCross/wiki/Variable-substitution) for more information.
  
  ```elixir
 "VARSET", bin(), tree() -> "OK"
@@ -219,17 +221,4 @@ Available commands for remote:
 "VARGET", bin() -> tree()
 ```
  
-`VARWITH` will replace the `tree()` of the command with the what you set as var. To use it, prefix with `VARWITH bin()` and ommit the tree() from the rest of the command.
 
- ```elixir
-"VARWITH", bin(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
-"VARWITH", bin(), "PUTMULTI", bert(), bert(), [bert(), bert(), ...] -> tree()
-```
-
-## Combining `VARWITH` and `REMOTE`
-
-Put the `VARWITH` command before `REMOTE`
-
- ```elixir
-"VARWITH", bin(), "REMOTE", cluster(), num_peers(), "GETMULTI", bert(), [bert(), ...] -> [bert(), ...]
-```
