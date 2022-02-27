@@ -1,17 +1,44 @@
-Parts of commands can be substituted by lookups using the variable substitution syntax.
+# Enabling Multicodec
 
-# Local Variables
-Command parts starting with `^` will be substituted by the associated variable set with `VARSET`
+Command arguments can be substituted using [Multicodec support](https://github.com/multiformats/multicodec).
 
+Prefix your redix command with "R" (for resolve) and write the command like normal, except substituting the command arguments with Multicodec arguments.
 
-# DNS Records
-Command parts starting with "dns://" will use DNS `TXT` record lookups to find the variable. CrissCross will prepend "_crisscross." to the DNS name and expects the data in the format `data=<BASE58 DATA>`
+* identity - encodes a variable, substitutes the value set with `VARSET`
+* raw - encodes raw data
+* https - encodes a url at which data lives base58 encoded in JSON or YAML under the "data" key
+* http - encodes a url at which data lives base58 encoded in JSON or YAML under the "data" key
+* dnsaddr - encodes a host. Crisscross prefixes it by "_crisscross." and looks under TXT record in the format `data=<BASE58 DATA>`
+
+These arguments are resolved from the instance, so make sure it has access to any necessary resources.
+
+For your redis command change
+
+```elixir
+["MULTIGET", <tree>, <key>]
+```
+
+to
+
+```elixir
+["R", "MULTIGET", encode_multicodec(<tree>, "raw"), encode_multicodec(key, "raw")]
+```
+
+# Python client automatic decoding
+
+Using `read_var` from the crisscross client or inputting commands from the CLI will automatically wrap the values in the appropriate codec.
+
+## Local Variables
+Command parts starting with `^` will be wrapped in `identity`
+
+## DNS Records
+Command parts starting with "dns://" will be wrapped in `dnsaddr`
 
 For example to set your DNS entry for `docs.mydomain.com` set the TXT record for `_crisscross.docs.mydomain.com` to `data=2UPkZmzFeeux8C5kVgVXRWMomgZfdHZ4yv2SqndCLrM4PNXf`
 
-# HTTP Lookups
+## HTTP Lookups
 
-Command parts starting with "http://" or "https://" will load the associated url. It expects YAML or JSON as the body and the data should be under the "data" key.
+Command parts starting with "http://" or "https://" will be wrapped in `http` or `https` respectively. It expects YAML or JSON as the body and the data should be under the "data" key.
 
 For example to return the data `2UPkZmzFeeux8C5kVgVXRWMomgZfdHZ4yv2SqndCLrM4PNX` make an endpoint that returns:
 
@@ -27,9 +54,9 @@ or
 {"data": "2UPkZmzFeeux8C5kVgVXRWMomgZfdHZ4yv2SqndCLrM4PNX"}
 ```
 
-# Local files (CLI Only)
+## Local files
 
-From the Python client you can reference local files by prefixing with `*`. It will load the YAML file and extract the data referenced in the hash anchor. for example `*./my_file/something.yaml#my_var` will load the file `./my_file/something.yaml`, parse the yaml, and extract the variable `my_var`
+From the Python client or CLI you can reference local files by prefixing with `*`. It will load the YAML file and extract the data referenced in the hash anchor. for example `*./my_file/something.yaml#my_var` will load the file `./my_file/something.yaml`, parse the yaml, and extract the variable `my_var`
 
 ## Examples
 
@@ -61,5 +88,5 @@ $ crisscross ls *./my_file.yaml#location
 Local variables, DNS and HTTP lookups work in python or Redis
 
 ```python
-client.ls("^HELLO")
+client.ls(cx.read_var("^HELLO"))
 ````
