@@ -215,10 +215,10 @@ Available commands for remote:
 See [variable substitution](https://github.com/SoCal-Software-Labs/CrissCross/wiki/Variable-substitution) for more information.
  
  ```elixir
-"VARSET", bin(), tree() -> "OK"
+"VARSET", binary(), binary() -> "OK"
 ```
   ```elixir
-"VARGET", bin() -> tree()
+"VARGET", binary() -> binary()
 ```
  
 
