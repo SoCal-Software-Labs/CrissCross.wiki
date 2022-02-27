@@ -66,18 +66,9 @@ client.var_get("myvar")
 Use the prefix `var_with` on commands to have the var be replaced with the tree in the command.
 
  ```python
-client.var_with_get_multi("myvar", ["hello"])
-client.var_with_put_multi("myvar", ["hello", 123)])
+client.get_multi("^myvar", ["hello"])
+client.put_multi("^myvar", ["hello", 123)])
 ```
-
-## Combining `VARWITH` and `REMOTE`
-
-Prefix your command with `var_with_remote`
-
- ```python
-client.var_with_remote_get_multi("myvar", cluster, ["hello"])
-```
-
 
 # Sql
 
