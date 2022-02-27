@@ -9,12 +9,14 @@
 * cypher() - 32 byte AES256-GCM cypher
 * public_key() - Schnorr Public Key bytes or the name of a key in the KEYS_DIR
 * private_key() - Schnorr Private Key bytes or the name of a key in the KEYS_DIR
+* signature() - Bytes representing a Schnorr signature
 * num_peers() - Integer as decimal string
 * boolean() - 1 or 0 indicating true or false
 * str_bool() - "true" or "false" as a binary string
 * timeout() - Decimal ASCII string representing how long to wait for a job
 * method() - Binary representing a function in a service
 * ref() - A reference to correlate a response to a job
+
 
 # Commands
 
@@ -183,7 +185,7 @@ Verify the response of a Job
 
 ## Job subscriptions
 
-Subscribe to jobs sent to the name. Turns the connection into Redis PubSub connection. See your Redis client documention about how to use psubscribe.
+Subscribe to jobs sent to the name. Turns the connection into Redis PubSub connection. See your Redis client documentation about how to use subscribe and retrieve messages. The stream emits a BERT encoded list of `[method=binary(), argument=bert(), timeout=int]`
 
 ```elixir
 "SUBSCRIBE, name()
@@ -220,7 +222,7 @@ A ref does not have any meaning outside of the instance it was generated on.
 
 ## Stream subscriptions
 
-Subscribe to responses from jobs sent on the stream. Turns the connection into Redis PubSub connection. See your Redis client documention about how to use psubscribe.
+Subscribe to responses from jobs sent on the stream. Turns the connection into Redis PubSub connection. See your Redis client documention about how to use psubscribe.  The stream emits a BERT encoded list of `[result=bert(), signature()]`
 
 ```elixir
 "PSUBSCRIBE, name()
