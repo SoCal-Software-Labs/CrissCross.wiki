@@ -212,7 +212,9 @@ Close a stream.
 "STREAMSTOP", ref() -> "OK"
 ```
 
-Send a job to the stream. All jobs sent on this steram will arrive in order at-least-once (remember to deduplicate if needed). All jobs on the same stream share the same reference and a stream can handle one or more responses to a single job. CrissCross will wait for timeout milliseconds for a response. a timeout of 0 means the stream does not expect a response.
+Send a job to the stream. All jobs sent on this steram will arrive in order at-least-once (remember to deduplicate if needed). All jobs on the same stream share the same reference and a stream can handle one or more responses to a single job. 
+
+CrissCross will wait for timeout milliseconds for a response. a timeout of 0 means the stream does not expect a response. Responses are sent to the pubsub subscription (see `PSUBSCRIBE`)
 
 A ref does not have any meaning outside of the instance it was generated on.
 
